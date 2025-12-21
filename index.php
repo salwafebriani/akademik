@@ -11,7 +11,7 @@
 <body>
     <nav class="navbar navbar-expand-lg bg-info navbar-light">
         <div class="container">
-            <a class="navbar-brand" href="index.php">DataMahasiswa</a>
+            <a class="navbar-brand" href="index.php">Akademik</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -22,7 +22,10 @@
                         <a class="nav-link active" aria-current="page" href="index.php">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="index.php?page=datamhs">List Data</a>
+                        <a class="nav-link" href="index.php?page=datamhs">Data Mahasiswa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.php?page=prodi">Data Prodi</a>
                     </li>
                 </ul>
             </div>
@@ -32,11 +35,31 @@
     <div class="container my-4">
         <?php
             $page = isset($_GET['page']) ? $_GET['page'] : 'home';
-
-            if ($page == 'home')      include 'home.php';
-            if ($page == 'datamhs')   include 'list.php';
-            if ($page == 'create')    include 'create.php';
-            if ($page == 'edit')      include 'edit.php';
+            switch ($page) {
+                case 'home':
+                    include 'home.php';
+                    break;
+                case 'datamhs':
+                    include 'mahasiswa/list.php';
+                    break;
+                case 'mahasiswa_create':
+                    include 'mahasiswa/create.php';
+                    break;
+                case 'mahasiswa_update':
+                    include 'mahasiswa/edit.php';
+                    break;
+                case 'prodi':
+                    include 'prodi/list.php';
+                    break;
+                case 'prodi_create':
+                    include 'prodi/create.php';
+                    break;
+                case 'prodi_update':
+                    include 'prodi/edit.php';
+                    break;
+                default:
+                    include 'home.php';
+            }
         ?>
     </div>
 
