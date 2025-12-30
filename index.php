@@ -1,3 +1,13 @@
+<?php
+//session | cookies
+session_start();
+//cek login sudah ada atau belum
+if(!isset($_SESSION['login'])){
+    header("Location: login.php");
+}
+
+?>
+
 <!doctype html>
 <html lang="en">
 
@@ -28,6 +38,14 @@
                         <a class="nav-link" href="index.php?page=prodi">Data Prodi</a>
                     </li>
                 </ul>
+                <!-- Tombol Logout -->
+                <div class="ms-auto">
+                    <a href="logout.php"
+                    class="btn btn-danger btn-sm"
+                    onclick="return confirm('Yakin ingin logout?')">
+                    Logout
+                    </a>
+                </div>
             </div>
         </div>
     </nav>
