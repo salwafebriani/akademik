@@ -40,6 +40,9 @@ if(!isset($_SESSION['login'])){
                 </ul>
                 <!-- Tombol Logout -->
                 <div class="ms-auto">
+                    <a href="index.php?page=profil" class="btn btn-warning btn-sm">
+                        Edit Profil
+                    </a>
                     <a href="logout.php"
                     class="btn btn-danger btn-sm"
                     onclick="return confirm('Yakin ingin logout?')">
@@ -74,6 +77,9 @@ if(!isset($_SESSION['login'])){
                     break;
                 case 'prodi_update':
                     include 'prodi/edit.php';
+                    break;
+                case 'profil':
+                    include 'edit-profil.php';
                     break;
                 default:
                     include 'home.php';

@@ -1,3 +1,14 @@
+<?php
+session_start();
+
+if (isset($_SESSION['login'])) {
+    header("Location: index.php");
+    exit;
+}
+
+require 'koneksi.php'; // WAJIB
+?>
+
 <!doctype html>
 <html lang="en">
 
@@ -25,26 +36,28 @@
             <input type="checkbox" class="form-check-input" id="exampleCheck1">
             <label class="form-check-label" for="exampleCheck1">Check me out</label>
         </div>
-        <button type="submit" class="btn btn-primary">Submit</button>
+            <button type="submit" class="btn btn-primary">Login</button>
+            <p class="mt-3">
+                Belum punya akun?
+                <a href="register.php">Daftar di sini</a>
+            </p>
         </form>
         <?php
-        if(isset($_POST['email'])){
+        if (isset($_POST['email'])) {
             $email = $_POST['email'];
-            $pass = md5($_POST['password']);
+            $pass  = md5($_POST['password']);
 
-            require 'koneksi.php';
-            //cek credentials user
-            $ceklogin = "SELECT * FROM pengguna WHERE email='$email' AND password='$pass'";
-            $result = $koneksi->query($ceklogin);
+            $ceklogin = $koneksi->query(
+                "SELECT * FROM pengguna WHERE email='$email' AND password='$pass'"
+            );
 
-            if ($result->num_rows> 0) {
-                //echo "login berhasil";
-                session_start();
-                $_SESSION['login'] = TRUE;
+            if ($ceklogin->num_rows > 0) {
+                $_SESSION['login'] = true;
                 $_SESSION['email'] = $email;
                 header("Location: index.php");
+                exit;
             } else {
-                echo "Login gagal";
+                echo "<div class='alert alert-danger mt-3'>Login gagal</div>";
             }
         }
         ?>
